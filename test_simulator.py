@@ -6,8 +6,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from trainyard.simulator import Level
-from trainyard.tiles import (EMPTY, arrival, cross, merge, rail, rock, spawn,
+from simulator import Level
+from tiles import (EMPTY, arrival, cross, merge, rail, rock, spawn,
                              splitter)
 
 

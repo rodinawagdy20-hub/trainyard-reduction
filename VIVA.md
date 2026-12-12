@@ -79,7 +79,7 @@ one copy continues right and one goes up the column. In the code it is a
 `splitter` tile with entrance west and exits east and north.
 
 **How do you know your level is right?**
-`python3 -m trainyard.cli check --formula ... --k ...` builds a level for every
+`python3 cli.py check --formula ... --k ...` builds a level for every
 set of *k* variables and simulates each one. The output has to agree with the
 formula on every set, and the tests do the same for seven formulas, 68 levels in
 total, with zero mismatches. When a clause has no true variable the simulation

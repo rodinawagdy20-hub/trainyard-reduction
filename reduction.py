@@ -23,8 +23,8 @@ steps, and that is enough to make every column train reach the AND at the same
 time.
 """
 
-from .simulator import Level
-from .tiles import (DIRS, OPPOSITE, EMPTY, arrival, cross, direction_from_to,
+from simulator import Level
+from tiles import (DIRS, OPPOSITE, EMPTY, arrival, cross, direction_from_to,
                     merge, rail, rock, spawn, splitter)
 
 ROW_PITCH = 4

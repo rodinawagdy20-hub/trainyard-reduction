@@ -35,7 +35,7 @@ Given a formula and a set of exactly *k* variables that satisfies it, it builds
 the level from section 4 of the paper and **simulates it**:
 
 ```
-$ python3 -m trainyard.cli level --formula "a|b|c a|b a|c" --k 2 --ascii
+$ python3 cli.py level --formula "a|b|c a|b a|c" --k 2 --ascii
 ...
 size        31 x 20 cells
 clauses     3
@@ -48,7 +48,7 @@ simulation  WON - every arrival station is full after 91 steps
 and it checks the reduction's defining property on small instances:
 
 ```
-$ python3 -m trainyard.cli check --formula "a|b|c b|d a|d" --k 2
+$ python3 cli.py check --formula "a|b|c b|d a|d" --k 2
 formula (a | b | c) & (b | d) & (a | d), k = 2
 variables set to true  satisfies  level    steps
 a, b                   yes        won      105
@@ -65,10 +65,10 @@ end.
 ## Quick start
 
 ```
-python3 -m trainyard.cli level --formula "a|b a|c" --k 1
-python3 -m trainyard.cli level --formula "a|b a|c" --k 2 --json level.json
-python3 -m trainyard.cli check --formula "a|b|c|d a|e|f c|f" --k 2
-python3 -m unittest discover -s tests      # 15 tests, no dependencies
+python3 cli.py level --formula "a|b a|c" --k 1
+python3 cli.py level --formula "a|b a|c" --k 2 --json level.json
+python3 cli.py check --formula "a|b|c|d a|e|f c|f" --k 2
+python3 -m unittest discover -p "test_*.py"   # 15 tests, no dependencies
 ```
 
 `--ascii` draws with plain characters, the default uses box drawing. `--json`
@@ -146,14 +146,15 @@ One-Way gadgets carry in the paper.
 ## Project layout
 
 ```
-trainyard/tiles.py        tile types, directions, drawing characters
-trainyard/simulator.py    the Trainyard rules (the game, not the reduction)
-trainyard/cnf.py          monotone CNF: parse, evaluate, brute force
-trainyard/reduction.py    the reduction: builds the level
-trainyard/cli.py          command line: level, check
-examples/*.cnf            a few formulas to try
-tests/                    unit tests for the rules and for the reduction
-VIVA.md                   one page: how to explain this out loud
+tiles.py             tile types, directions, drawing characters
+simulator.py         the Trainyard rules (the game, not the reduction)
+cnf.py               monotone CNF: parse, evaluate, brute force
+reduction.py         the reduction: builds the level
+cli.py               command line: level, check
+test_simulator.py    unit tests for the rules
+test_reduction.py    unit tests for the reduction
+*.cnf                a few formulas to try
+VIVA.md              one page: how to explain this out loud
 ```
 
 Reading order: `README.md` → `simulator.py` (the rules) → `reduction.py`

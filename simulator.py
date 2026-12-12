@@ -28,7 +28,7 @@ construction:
     is why the reduction has to synchronise the trains that meet there.
 """
 
-from .tiles import DIRS, OPPOSITE
+from tiles import DIRS, OPPOSITE
 
 
 class Train:

@@ -1,8 +1,8 @@
 """Command line interface.
 
-    python -m trainyard.cli level --formula "a|b|c a|b a|c" --k 2
-    python -m trainyard.cli level --formula "a|b a|c" --k 1 --ascii
-    python -m trainyard.cli check --formula "a|b|c b|d a|d" --k 2
+    python3 cli.py level --formula "a|b|c a|b a|c" --k 2
+    python3 cli.py level --formula "a|b a|c" --k 1 --ascii
+    python3 cli.py check --formula "a|b|c b|d a|d" --k 2
 
 ``level`` builds one level, draws it, and simulates it.
 ``check`` builds a level for *every* set of k variables and compares the
@@ -13,9 +13,9 @@ import argparse
 import json
 import sys
 
-from .cnf import CNF
-from .reduction import Reduction
-from .tiles import char
+from cnf import CNF
+from reduction import Reduction
+from tiles import char
 
 
 def draw(level, ascii_only=False, title=None):
